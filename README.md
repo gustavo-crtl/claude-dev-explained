@@ -16,6 +16,14 @@ node plugins/dev-explained/scripts/explain.mjs inventory --root <your-project> -
 
 It prints one line (mode, stack and term counts) and writes the JSON with a `terms` section: one entry per term with a suggested status (`found`, `partial`, `missing`, `not-applicable`, `outside-code`), evidence and facts.
 
+## Glossary
+
+The 20 entries (21 words: staging and homologação are one entry) are in [English](docs/glossary.en.md) and [Portuguese](docs/glossario.pt.md). They are generated from the term files in `plugins/dev-explained/references/terms/`, which the skill also reads:
+
+```bash
+npm run glossary
+```
+
 ## Tests
 
 ```bash

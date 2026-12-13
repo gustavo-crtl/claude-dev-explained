@@ -9,7 +9,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "inventory": "node plugins/dev-explained/scripts/explain.mjs inventory"
+    "inventory": "node plugins/dev-explained/scripts/explain.mjs inventory",
+    "glossary": "node scripts/build-glossary.mjs"
   },
   "license": "MIT"
 }
