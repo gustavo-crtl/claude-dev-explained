@@ -1,0 +1,9 @@
+app = "going-live-example"
+primary_region = "gru"
+
+[deploy]
+  release_command = "npx knex migrate:latest"
+
+[http_service]
+  internal_port = 3000
+  force_https = true

@@ -1,0 +1,32 @@
+{
+  "$comment": "Right answer for this example. \"inventory\" and \"terms\" are checked by the script tests (node:test); \"terms\" and \"startHere\" are also checked by the skill evaluation (tests/eval/compare.mjs). git and branch are not-applicable because the tests run without Git.",
+  "inventory": {
+    "stacks": [],
+    "mode": "learn",
+    "codeFiles": 0,
+    "routeCount": 0
+  },
+  "terms": {
+    "front-end": "not-applicable",
+    "back-end": "not-applicable",
+    "api": "not-applicable",
+    "endpoint": "not-applicable",
+    "database": "not-applicable",
+    "crud": "not-applicable",
+    "authentication": "not-applicable",
+    "rls": "not-applicable",
+    "env-vars": "not-applicable",
+    "middleware": "not-applicable",
+    "rate-limit": "not-applicable",
+    "cache": "not-applicable",
+    "webhook": "not-applicable",
+    "git": "not-applicable",
+    "branch": "not-applicable",
+    "deploy": "not-applicable",
+    "staging": "not-applicable",
+    "migration": "not-applicable",
+    "rollback": "not-applicable",
+    "logs": "not-applicable"
+  },
+  "startHere": []
+}

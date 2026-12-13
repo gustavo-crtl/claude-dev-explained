@@ -1,0 +1,18 @@
+{
+  "name": "vite-firebase",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Example for the dev-explained plugin (from claude-app-safety). Never installed or run.",
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "firebase": "^11.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.0.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.3"
+  }
+}

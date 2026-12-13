@@ -1,0 +1,83 @@
+{
+  "$comment": "Right answer for this example. \"inventory\" and \"terms\" are checked by the script tests (node:test); \"terms\" and \"startHere\" are also checked by the skill evaluation (tests/eval/compare.mjs). git and branch are not-applicable because the tests run without Git.",
+  "inventory": {
+    "mode": "full",
+    "stacks": ["nextjs", "supabase"],
+    "generic": false,
+    "codeFiles": 19,
+    "nextRouters": ["app"],
+    "supabaseMigrations": 1,
+    "libraries": {
+      "payments": ["Stripe"],
+      "auth": ["Supabase Auth"]
+    },
+    "sides": {
+      "components/ChatBox.tsx": "client",
+      "app/login/page.tsx": "client",
+      "app/premium/page.tsx": "client",
+      "lib/format.ts": "client",
+      "lib/supabase/browser.ts": "client",
+      "lib/supabase/admin.ts": "server",
+      "lib/supabase/server.ts": "server",
+      "lib/stripe.ts": "server",
+      "middleware.ts": "server",
+      "app/page.tsx": "server",
+      "app/products/[id]/page.tsx": "server",
+      "app/api/webhooks/stripe/route.ts": "server",
+      "next.config.mjs": "build",
+      "supabase/migrations/20261201000000_init.sql": "database"
+    },
+    "publicSecretNames": ["NEXT_PUBLIC_OPENAI_API_KEY"],
+    "publicByDesign": ["NEXT_PUBLIC_SUPABASE_ANON_KEY"],
+    "serverOnlySecrets": ["STRIPE_SECRET_KEY", "SUPABASE_SERVICE_ROLE_KEY"],
+    "routeCount": 12,
+    "middlewareCoverage": {
+      "GET /admin": "covered",
+      "GET /api/admin/users": "not-covered",
+      "PATCH /api/admin/users": "not-covered",
+      "GET /api/orders/[id]": "not-covered"
+    },
+    "routesWithoutAuthSignals": ["GET /api/admin/users", "PATCH /api/admin/users", "POST /api/webhooks/stripe"],
+    "webhooks": [
+      {
+        "file": "app/api/webhooks/stripe/route.ts",
+        "gateways": ["Stripe"],
+        "signatureSignals": 0,
+        "paymentLookupSignals": 0
+      }
+    ],
+    "tablesWithoutRls": ["orders"],
+    "lookupsByIdOnly": ["app/api/orders/[id]/route.ts:12"],
+    "aiCalls": [
+      {
+        "file": "components/ChatBox.tsx",
+        "side": "client",
+        "providers": ["OpenAI"],
+        "hasTools": false
+      }
+    ]
+  },
+  "terms": {
+    "front-end": "found",
+    "back-end": "found",
+    "api": "found",
+    "endpoint": "found",
+    "database": "found",
+    "crud": "found",
+    "authentication": "partial",
+    "rls": "partial",
+    "env-vars": "partial",
+    "middleware": "found",
+    "rate-limit": "missing",
+    "cache": "missing",
+    "webhook": "partial",
+    "git": "not-applicable",
+    "branch": "not-applicable",
+    "deploy": "outside-code",
+    "staging": "outside-code",
+    "migration": "found",
+    "rollback": "outside-code",
+    "logs": "missing"
+  },
+  "startHere": ["rate-limit", "authentication", "rls"]
+}

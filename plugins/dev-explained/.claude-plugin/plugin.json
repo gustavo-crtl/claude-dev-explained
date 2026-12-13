@@ -1,0 +1,11 @@
+{
+  "name": "dev-explained",
+  "version": "0.1.0",
+  "description": "The 21 words every beginner needs to understand, explained with your own project: file and line, how to do it well, and where to start. Read-only. Independent project, not affiliated with Anthropic.",
+  "author": {
+    "name": "Gustavo Juvencio"
+  },
+  "repository": "https://github.com/gustavo-crtl/claude-dev-explained",
+  "license": "MIT",
+  "keywords": ["beginners", "glossary", "learning", "nextjs", "supabase", "firebase", "express", "fastapi", "vibe-coding"]
+}

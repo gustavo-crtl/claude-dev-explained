@@ -1,0 +1,43 @@
+{
+  "$comment": "Right answer for this example. \"inventory\" and \"terms\" are checked by the script tests (node:test); \"terms\" and \"startHere\" are also checked by the skill evaluation (tests/eval/compare.mjs). git and branch are not-applicable because the tests run without Git.",
+  "inventory": {
+    "mode": "full",
+    "stacks": ["react-vite", "firebase"],
+    "codeFiles": 8,
+    "routeCount": 0,
+    "publicSecretNames": ["VITE_OPENAI_KEY"],
+    "publicByDesign": ["VITE_FIREBASE_API_KEY"],
+    "firebaseRules": ["firestore.rules:7:auth-check", "firestore.rules:8:auth-check", "firestore.rules:10:auth-check", "firestore.rules:16:auth-check", "firestore.rules:21:open"],
+    "aiCalls": [
+      {
+        "file": "src/lib/tutor.js",
+        "side": "client",
+        "providers": ["OpenAI"],
+        "hasTools": false
+      }
+    ]
+  },
+  "terms": {
+    "front-end": "found",
+    "back-end": "found",
+    "api": "found",
+    "endpoint": "not-applicable",
+    "database": "found",
+    "crud": "found",
+    "authentication": "found",
+    "rls": "partial",
+    "env-vars": "partial",
+    "middleware": "not-applicable",
+    "rate-limit": "missing",
+    "cache": "missing",
+    "webhook": "not-applicable",
+    "git": "not-applicable",
+    "branch": "not-applicable",
+    "deploy": "found",
+    "staging": "outside-code",
+    "migration": "not-applicable",
+    "rollback": "outside-code",
+    "logs": "outside-code"
+  },
+  "startHere": ["rate-limit", "rls", "env-vars"]
+}

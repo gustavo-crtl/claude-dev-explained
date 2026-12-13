@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Profile: users edit only their display name and photo.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.plan == 'free';
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'photoURL']);
+    }
+
+    // Course lessons for subscribers.
+    match /premiumLessons/{lessonId} {
+      allow read: if request.auth != null;
+    }
+
+    // Contact form messages.
+    match /messages/{messageId} {
+      allow read, write: if true;
+    }
+  }
+}

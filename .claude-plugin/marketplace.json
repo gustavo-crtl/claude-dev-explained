@@ -1,0 +1,14 @@
+{
+  "name": "claude-dev-explained",
+  "description": "Claude Code plugin that explains the 21 words every beginner needs (API, deploy, RLS...) using your own project.",
+  "owner": {
+    "name": "Gustavo Juvencio"
+  },
+  "plugins": [
+    {
+      "name": "dev-explained",
+      "source": "./plugins/dev-explained",
+      "description": "Explains front-end, API, RLS, deploy, staging and 16 more terms by pointing at the files of your own project, then says where to start. Independent project, not affiliated with Anthropic."
+    }
+  ]
+}

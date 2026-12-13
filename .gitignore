@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+!.env.example
+# Reports generated while testing the skill.
+.explain/
