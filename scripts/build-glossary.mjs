@@ -1,15 +1,17 @@
 #!/usr/bin/env node
-// Builds docs/glossary.en.md and docs/glossario.pt.md from the term files in
+// Builds docs/glossary.en.md, docs/glossario.pt.md and the skill's term index
+// (plugins/dev-explained/references/term-index.md) from the term files in
 // plugins/dev-explained/references/terms. The term files are the single
-// source: edit them, then run `npm run glossary`. `--check` fails when the
-// docs are out of date (used by the tests).
+// source: edit them, then run `npm run glossary`. `--check` fails when an
+// output is out of date (used by the tests).
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const TERMS_DIR = join(REPO_ROOT, "plugins", "dev-explained", "references", "terms");
 const DOCS_DIR = join(REPO_ROOT, "docs");
+const INDEX_PATH = join(REPO_ROOT, "plugins", "dev-explained", "references", "term-index.md");
 
 const APP_SAFETY_URL = "https://github.com/gustavo-crtl/claude-app-safety/blob/main/plugins/app-safety/references/checks/security";
 export const APP_SAFETY = {
@@ -154,6 +156,26 @@ function renderGlossary(terms, lang) {
   return `${out.join("\n").replace(/\n{3,}/g, "\n\n").trim()}\n`;
 }
 
+/** The index the skill reads first: names, synonyms and file of each term. */
+function renderIndex(terms) {
+  const out = [
+    "# Term index",
+    "",
+    "Generated from `terms/` by `npm run glossary`. Do not edit by hand.",
+    "",
+    "Match the user's word against `id`, both names and the synonyms (case and",
+    "accents ignored), then open only the matching file in `terms/`.",
+    "",
+    "| # | id | group | kind | name_en | name_pt | synonyms | file |",
+    "|---|----|-------|------|---------|---------|----------|------|",
+  ];
+  for (const term of terms) {
+    const { number, id, group, kind, name_en: nameEn, name_pt: namePt, synonyms = [] } = term.meta;
+    out.push(`| ${number} | ${id} | ${group} | ${kind} | ${nameEn} | ${namePt} | ${synonyms.join(", ")} | terms/${term.file} |`);
+  }
+  return `${out.join("\n")}\n`;
+}
+
 export function buildGlossaries() {
   const terms = readTerms();
   return {
@@ -162,11 +184,18 @@ export function buildGlossaries() {
   };
 }
 
+/** Every generated file: absolute path -> content. */
+export function buildOutputs() {
+  const outputs = Object.fromEntries(Object.entries(buildGlossaries()).map(([name, content]) => [join(DOCS_DIR, name), content]));
+  outputs[INDEX_PATH] = renderIndex(readTerms());
+  return outputs;
+}
+
 function main() {
   const check = process.argv.includes("--check");
   let stale = 0;
-  for (const [name, content] of Object.entries(buildGlossaries())) {
-    const path = join(DOCS_DIR, name);
+  for (const [path, content] of Object.entries(buildOutputs())) {
+    const name = relative(REPO_ROOT, path).replace(/\\/g, "/");
     let current = null;
     try {
       current = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
@@ -179,7 +208,7 @@ function main() {
       stale += 1;
     } else {
       writeFileSync(path, content, "utf8");
-      console.log(`wrote docs/${name}`);
+      console.log(`wrote ${name}`);
     }
   }
   return stale ? 1 : 0;

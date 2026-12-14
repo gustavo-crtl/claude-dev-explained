@@ -24,8 +24,12 @@ app_safety: [S01, S02, S08, S10]
   Say how many API routes check the user. Then explain the second half:
   authentication says who the user is; checking what they may do
   (authorization) is a separate step, covered by app-safety S01, S02 and S08.
-- `partial`: list the routes in `unprotectedWriteRoutes` with file:line. They
-  change data without asking who is calling.
+  Keep `found` even when a logged-in user can do too much (read another user's
+  order, send a role at sign-up, reach an admin route as a plain user): that is
+  authorization. Mention it in one sentence with file:line and point to
+  app-safety S01, S02 or S09, without changing the status.
+- `partial`: only when `unprotectedWriteRoutes` is not empty. List those
+  routes with file:line: they change data without asking who is calling.
 - `missing`: the app changes data but has no login. Recommend a provider for
   the stack instead of a custom password table.
 - `not-applicable`: no data that belongs to a user.

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { APP_SAFETY, GROUPS, SECTIONS, SKILL_SECTIONS, buildGlossaries, readTerms } from "../scripts/build-glossary.mjs";
+import { APP_SAFETY, GROUPS, SECTIONS, SKILL_SECTIONS, buildOutputs, readTerms } from "../scripts/build-glossary.mjs";
 import { TERMS } from "../plugins/dev-explained/scripts/lib/terms.mjs";
 import { REPO_ROOT } from "./helpers.mjs";
 
@@ -58,9 +58,11 @@ test("synonyms are unique across terms and app-safety links exist", () => {
   }
 });
 
-test("the glossaries in docs/ are up to date with the term files", () => {
-  for (const [name, content] of Object.entries(buildGlossaries())) {
-    const current = readFileSync(join(REPO_ROOT, "docs", name), "utf8").replace(/\r\n/g, "\n");
-    assert.equal(current, content, `${name} is out of date: run npm run glossary`);
+test("the glossaries and the term index are up to date with the term files", () => {
+  const outputs = buildOutputs();
+  assert.equal(Object.keys(outputs).length, 3);
+  for (const [path, content] of Object.entries(outputs)) {
+    const current = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+    assert.equal(current, content, `${path} is out of date: run npm run glossary`);
   }
 });
