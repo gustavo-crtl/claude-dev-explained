@@ -6,7 +6,7 @@ The 21 words every beginner needs to understand, explained with your own project
 
 `dev-explained` is a Claude Code plugin for people who build with AI and keep hearing words like API, deploy, RLS and webhook. Ask about a word and it explains it **using your own files**: where it is in your project (file and line), or what is missing and why it matters, how to do it well in your stack, and a ready request to paste into Claude. Ask with no word and you get a map of your project and the three places to start.
 
-<!-- GIF: docs/demo.gif, added after recording -->
+![dev-explained mapping a Next.js + Supabase shop in Claude Code](docs/demo.gif)
 
 **Status: v0.1.** The skill, the inventory script, the 20 term files and the glossary work. Every example passes its answer key in headless runs (table below).
 
