@@ -61,7 +61,9 @@ headings in the answer's language:
 3. **Doing it well**: two or three practices from the file for the stack.
 4. **Next step**: the ready request from "For the skill", with real names, in a
    quote block. For a security term that is `missing` or `partial`, mention the
-   related app-safety check and the `app-safety` plugin.
+   related app-safety check and the `app-safety` plugin. Say that the plugin
+   runs in Claude Code (terminal or the Code tab of Claude Desktop), not in
+   this chat, so its `/app-safety:safety` command does not work here.
 
 ## 3. Overview
 
