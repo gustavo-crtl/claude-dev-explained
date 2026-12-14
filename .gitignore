@@ -4,3 +4,5 @@ node_modules/
 !.env.example
 # Reports generated while testing the skill.
 .explain/
+# Built by npm run chat-skill; attached to the GitHub release.
+dist/

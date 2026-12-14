@@ -11,7 +11,8 @@
     "test": "node --test",
     "inventory": "node plugins/dev-explained/scripts/explain.mjs inventory",
     "glossary": "node scripts/build-glossary.mjs",
-    "eval": "node tests/eval/run.mjs"
+    "eval": "node tests/eval/run.mjs",
+    "chat-skill": "node scripts/build-chat-skill.mjs"
   },
   "license": "MIT"
 }
