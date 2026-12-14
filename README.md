@@ -8,6 +8,8 @@ The 21 words every beginner needs to understand, explained with your own project
 
 ![dev-explained mapping a Next.js + Supabase shop in Claude Code](docs/demo.gif)
 
+**Blog post:** [21 words every beginner building with AI must know](https://gustavojuvencio.com/en/blog/dev-explained-21-coding-words-for-beginners/) ([em português](https://gustavojuvencio.com/blog/dev-explained-21-palavras-de-programacao-para-iniciantes/)). More projects at [gustavojuvencio.com](https://gustavojuvencio.com).
+
 **Status: v0.1.** The skill, the inventory script, the 20 term files and the glossary work. Every example passes its answer key in headless runs (table below).
 
 ## The 21 words
@@ -107,6 +109,8 @@ Plugin do Claude Code para quem desenvolve com IA. Você pergunta por uma palavr
 - **Glossário sem o plugin:** [glossário em português](docs/glossario.pt.md).
 
 Só lê o código; nunca muda nada. Projeto independente, sem vínculo com a Anthropic. Lê só o código da sua pasta; as configurações no painel da hospedagem não são conferidas.
+
+**Post no blog:** [21 palavras que todo iniciante com IA precisa entender](https://gustavojuvencio.com/blog/dev-explained-21-palavras-de-programacao-para-iniciantes/). Outros projetos em [gustavojuvencio.com](https://gustavojuvencio.com).
 
 ## License
 
