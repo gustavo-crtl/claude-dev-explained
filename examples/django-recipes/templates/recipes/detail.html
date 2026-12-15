@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block content %}
+<h1>{{ recipe.title }}</h1>
+<h2>Ingredients</h2>
+<p>{{ recipe.ingredients|linebreaksbr }}</p>
+<h2>Steps</h2>
+<p>{{ recipe.steps|linebreaksbr }}</p>
+{% if user == recipe.author %}
+  <a href="{% url 'recipe-edit' recipe.pk %}">Edit</a>
+  <form method="post" action="{% url 'recipe-delete' recipe.pk %}">{% csrf_token %}<button>Delete</button></form>
+{% endif %}
+<h2>Comments</h2>
+{% for comment in recipe.comments.all %}
+  <p>{{ comment.author }}: {{ comment.text }}</p>
+{% endfor %}
+{% if user.is_authenticated %}
+  <form method="post" action="{% url 'comment-create' recipe.pk %}">{% csrf_token %}{{ form.as_p }}<button>Comment</button></form>
+{% endif %}
+{% endblock %}

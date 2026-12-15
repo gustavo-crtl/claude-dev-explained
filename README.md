@@ -72,7 +72,7 @@ node plugins/dev-explained/scripts/explain.mjs inventory --root path/to/your/app
 
 ## Results
 
-The skill runs headless (`claude -p`) on a copy of each example, with its own Git history, and the map is compared with the example's `expected.json`. A run passes when all 20 words are there, every Found and Missing is right, "Where to start" matches, and no cited file or line is invented.
+The skill runs headless (`claude -p`) on a copy of each example, with its own Git history, and the map is compared with the example's `expected.json`. A run passes when all 20 words are there, every Found and Missing is right, "Where to start" matches, and no cited file or line is invented. In reduced mode the answer key lists the statuses accepted for each word, and "Where to start" must follow the rule on the map's own statuses.
 
 | Example | Stack | Mode | What it shows | Runs passed |
 |---------|-------|------|---------------|-------------|
@@ -83,6 +83,7 @@ The skill runs headless (`claude -p`) on a copy of each example, with its own Gi
 | `clean-app` | Next.js + Supabase, 44 code files | full | almost everything in place | 4 of 4 |
 | `express-going-live` | Express + Postgres + Docker + Fly.io | full | deploy, staging, migrations with rollback, cache, logs | 4 of 4 |
 | `empty-folder` | none | learn | no code yet | 4 of 4 |
+| `django-recipes` | Django (not known by the script) | reduced | the skill confirms each word with Grep and Read; no rate limit on the login, only `print()` as logs | 3 of 3 |
 
 The three failed runs came before one rule was made explicit: a permission problem (reading another user's order) is mentioned under authentication but does not lower its status. After that change, every run passed. Each run took 46 to 82 seconds.
 

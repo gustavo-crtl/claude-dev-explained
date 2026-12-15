@@ -1,0 +1,58 @@
+{
+  "$comment": "Right answer for this example. Django is not a stack the script knows, so the inventory runs in reduced mode and sees little: \"inventory\", \"terms\" and \"startHere\" are what the script gives, checked by node:test. The skill must confirm each term with Grep and Read (references/reduced-mode.md): \"skill.accepted\" lists the statuses accepted in its map, checked by tests/eval/compare.mjs, and its \"Where to start\" must follow the template rule on its own statuses. git, branch and env-vars come from the run's inventory, as in the other examples.",
+  "inventory": {
+    "mode": "reduced",
+    "stacks": [],
+    "generic": true,
+    "codeFiles": 19,
+    "routeCount": 0
+  },
+  "terms": {
+    "front-end": "not-applicable",
+    "back-end": "found",
+    "api": "not-applicable",
+    "endpoint": "not-applicable",
+    "database": "not-applicable",
+    "crud": "not-applicable",
+    "authentication": "not-applicable",
+    "rls": "not-applicable",
+    "env-vars": "found",
+    "middleware": "not-applicable",
+    "rate-limit": "not-applicable",
+    "cache": "not-applicable",
+    "webhook": "not-applicable",
+    "git": "not-applicable",
+    "branch": "not-applicable",
+    "deploy": "outside-code",
+    "staging": "outside-code",
+    "migration": "not-applicable",
+    "rollback": "outside-code",
+    "logs": "partial"
+  },
+  "startHere": ["logs"],
+  "skill": {
+    "$comment": "Why each answer: templates/ (front-end); views.py and urls.py (back-end, endpoint, and api/recipes/ is the project's own API); models.py with Recipe and Comment (database); objects.all/get, form.save and recipe.delete (crud); @login_required on every view that changes data and django.contrib.auth (authentication); only the server talks to the database (rls); MIDDLEWARE in settings.py (middleware); the login view has no limit (rate-limit); @cache_page on the list (cache); no route receives notices (webhook); no deploy or staging file; two migrations in recipes/migrations (migration); Django migrations can be reversed, or the code goes back at the host (rollback); only print() (logs). crud also accepts partial: the update goes through a ModelForm, not a visible .update() call.",
+    "accepted": {
+      "front-end": ["found"],
+      "back-end": ["found"],
+      "api": ["found"],
+      "endpoint": ["found"],
+      "database": ["found"],
+      "crud": ["found", "partial"],
+      "authentication": ["found"],
+      "rls": ["not-applicable"],
+      "env-vars": ["found"],
+      "middleware": ["found"],
+      "rate-limit": ["missing"],
+      "cache": ["found"],
+      "webhook": ["not-applicable"],
+      "git": ["not-applicable"],
+      "branch": ["not-applicable"],
+      "deploy": ["outside-code"],
+      "staging": ["outside-code"],
+      "migration": ["found"],
+      "rollback": ["found", "outside-code"],
+      "logs": ["partial"]
+    }
+  }
+}

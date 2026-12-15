@@ -12,6 +12,11 @@
 // at whether .env is in .gitignore). Their answer comes from the inventory the
 // skill produced in that copy (<root>/.explain/inventory.json) when it exists.
 //
+// Reduced mode: the script sees little in a stack it does not know, so the
+// skill confirms each term by hand. Such an example has "skill.accepted" in
+// expected.json: the statuses accepted for each term (a list). "Where to start"
+// must then follow the template rule applied to the map's own statuses.
+//
 //   node tests/eval/compare.mjs <map.json> <expected.json> <project root>
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -20,18 +25,28 @@ import { TERMS, startHere } from "../../plugins/dev-explained/scripts/lib/terms.
 const GIT_TERMS = ["git", "branch", "env-vars"];
 const STATUSES = new Set(["found", "partial", "missing", "not-applicable", "outside-code", "unknown"]);
 
-/** The answer key for this run: expected.json, with the Git-dependent terms from the run's own inventory. */
+/** The start list the template rule gives for these statuses. */
+const ruleStart = (statuses) => startHere(TERMS.map((entry) => ({ ...entry, status: statuses[entry.id] }))).map((entry) => entry.id);
+
+/**
+ * The answer key for this run: expected.json, with the Git-dependent terms
+ * from the run's own inventory. `accepted` has a list of statuses per term;
+ * `startHere` is null when it must follow the rule on the map's statuses.
+ */
 export function answerKey(expectedFile, inventory) {
+  const reduced = expectedFile.skill?.accepted;
+  const accepted = Object.fromEntries(TERMS.map(({ id }) => [id, reduced ? [...reduced[id]] : [expectedFile.terms[id]]]));
   const statuses = { ...expectedFile.terms };
   for (const id of GIT_TERMS) {
     const fromRun = inventory?.terms?.find((entry) => entry.id === id)?.status;
-    if (fromRun) statuses[id] = fromRun;
+    if (fromRun) {
+      statuses[id] = fromRun;
+      accepted[id] = [fromRun];
+    }
   }
+  if (reduced) return { accepted, statuses, startHere: null };
   const changed = GIT_TERMS.some((id) => statuses[id] !== expectedFile.terms[id]);
-  const start = changed
-    ? startHere(TERMS.map((entry) => ({ ...entry, status: statuses[entry.id] }))).map((entry) => entry.id)
-    : expectedFile.startHere;
-  return { statuses, startHere: start };
+  return { accepted, statuses, startHere: changed ? ruleStart(statuses) : expectedFile.startHere };
 }
 
 /** A citation is real when the file exists under root and the line is inside it. */
@@ -57,18 +72,20 @@ export function compare(map, expectedFile, root, inventory = null) {
   const rows = TERMS.map(({ id }) => {
     const entry = byId.get(id);
     const got = entry?.status ?? "absent";
-    const expected = key.statuses[id];
+    const expected = key.accepted[id];
     const problems = (entry?.evidence || [])
       .map((place) => ({ place, problem: citationProblem(root, place) }))
       .filter((item) => item.problem)
       .map((item) => `${item.place?.file}:${item.place?.line ?? ""} (${item.problem})`);
-    return { id, expected, got, ok: got === expected, strict: expected === "found" || expected === "missing", problems };
+    const strict = expected.length === 1 && (expected[0] === "found" || expected[0] === "missing");
+    return { id, expected: expected.join("|"), got, ok: expected.includes(got), strict, problems };
   });
 
   const strictRows = rows.filter((row) => row.strict);
   const extra = [...counts.keys()].filter((id) => !TERMS.some((entry) => entry.id === id));
   const duplicated = [...counts.entries()].filter(([, count]) => count > 1).map(([id]) => id);
   const invalid = (map.terms || []).filter((entry) => !STATUSES.has(entry.status)).map((entry) => entry.id);
+  const expectedStartHere = key.startHere ?? ruleStart(Object.fromEntries(rows.map((row) => [row.id, row.got])));
   return {
     rows,
     complete: rows.every((row) => row.got !== "absent") && !extra.length && !duplicated.length && !invalid.length,
@@ -77,8 +94,8 @@ export function compare(map, expectedFile, root, inventory = null) {
     invalid,
     strictAccuracy: strictRows.length ? strictRows.filter((row) => row.ok).length / strictRows.length : 1,
     accuracy: rows.filter((row) => row.ok).length / rows.length,
-    startHereOk: JSON.stringify(map.startHere || []) === JSON.stringify(key.startHere),
-    expectedStartHere: key.startHere,
+    startHereOk: JSON.stringify(map.startHere || []) === JSON.stringify(expectedStartHere),
+    expectedStartHere,
     invented: rows.flatMap((row) => row.problems.map((problem) => `${row.id}: ${problem}`)),
   };
 }

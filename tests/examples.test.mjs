@@ -78,10 +78,24 @@ const CHECKS = {
 const examples = readdirSync(EXAMPLES).filter((name) => existsSync(join(EXAMPLES, name, "expected.json")));
 const readExpected = (name) => JSON.parse(readFileSync(join(EXAMPLES, name, "expected.json"), "utf8"));
 
-test("there are 7 examples and each one has a status for all 20 terms", () => {
-  assert.equal(examples.length, 7);
+test("there are 8 examples and each one has a status for all 20 terms", () => {
+  assert.equal(examples.length, 8);
   for (const name of examples) {
     assert.deepEqual(Object.keys(readExpected(name).terms), TERMS.map((entry) => entry.id), name);
+  }
+});
+
+test("reduced-mode examples list the statuses accepted from the skill for all 20 terms", () => {
+  const statuses = new Set(["found", "partial", "missing", "not-applicable", "outside-code", "unknown"]);
+  const reduced = examples.filter((name) => readExpected(name).inventory.mode === "reduced");
+  assert.deepEqual(reduced, ["django-recipes"]);
+  for (const name of reduced) {
+    const accepted = readExpected(name).skill?.accepted;
+    assert.ok(accepted, `${name}: skill.accepted`);
+    assert.deepEqual(Object.keys(accepted), TERMS.map((entry) => entry.id), name);
+    for (const [id, list] of Object.entries(accepted)) {
+      assert.ok(Array.isArray(list) && list.length > 0 && list.every((status) => statuses.has(status)), `${name}: ${id}`);
+    }
   }
 });
 

@@ -61,6 +61,24 @@ test("git, branch and env-vars come from the run's inventory, and the start list
   assert.deepEqual(key.startHere, ["rate-limit", "env-vars", "branch"]);
 });
 
+test("reduced mode: accepted statuses, and the start list follows the map's own statuses", () => {
+  const accepted = Object.fromEntries(TERMS.map(({ id }) => [id, [statuses[id]]]));
+  accepted.cache = ["found", "partial"];
+  const reduced = { terms: statuses, startHere: [], skill: { accepted } };
+  // cache partial is accepted; the rule then puts it after rate-limit.
+  const good = compare(mapWith({ cache: { status: "partial", evidence: [] } }, ["rate-limit", "cache"]), reduced, root);
+  assert.equal(passes(good), true);
+  assert.equal(good.rows.find((row) => row.id === "cache").expected, "found|partial");
+  // A start list that does not follow the map's statuses fails.
+  const badStart = compare(mapWith({ cache: { status: "partial", evidence: [] } }, ["rate-limit"]), reduced, root);
+  assert.equal(badStart.startHereOk, false);
+  assert.deepEqual(badStart.expectedStartHere, ["rate-limit", "cache"]);
+  // A status outside the list fails, and a single found/missing stays strict.
+  const wrong = compare(mapWith({ "rate-limit": { status: "unknown", evidence: [] } }, []), reduced, root);
+  assert.equal(wrong.strictAccuracy < 1, true);
+  assert.equal(passes(wrong), false);
+});
+
 test("citations outside the project or without a valid line are rejected", () => {
   assert.equal(citationProblem(root, { file: "../secret.txt" }), "path outside the project");
   assert.equal(citationProblem(root, { file: "C:/Windows/win.ini" }), "path outside the project");
