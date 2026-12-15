@@ -85,7 +85,7 @@ The skill runs headless (`claude -p`) on a copy of each example, with its own Gi
 | `empty-folder` | none | learn | no code yet | 4 of 4 |
 | `django-recipes` | Django (not known by the script) | reduced | the skill confirms each word with Grep and Read; no rate limit on the login, only `print()` as logs | 3 of 3 |
 
-The three failed runs came before one rule was made explicit: a permission problem (reading another user's order) is mentioned under authentication but does not lower its status. After that change, every run passed. Each run took 46 to 82 seconds.
+The three failed runs came before one rule was made explicit: a permission problem (reading another user's order) is mentioned under authentication but does not lower its status. After that change, every run passed. Each run took 46 to 83 seconds.
 
 ## Development
 
