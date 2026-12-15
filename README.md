@@ -10,7 +10,7 @@ The 21 words every beginner needs to understand, explained with your own project
 
 **Blog post:** [21 words every beginner building with AI must know](https://gustavojuvencio.com/en/blog/dev-explained-21-coding-words-for-beginners/) ([em português](https://gustavojuvencio.com/blog/dev-explained-21-palavras-de-programacao-para-iniciantes/)). More projects at [gustavojuvencio.com](https://gustavojuvencio.com).
 
-**Status: v0.1.** The skill, the inventory script, the 20 term files and the glossary work. Every example passes its answer key in headless runs (table below).
+**Status: v0.1.1.** The skill, the inventory script, the 20 term files and the glossary work. Every example passes its answer key in headless runs (table below).
 
 ## The 21 words
 
@@ -97,6 +97,16 @@ node tests/eval/run.mjs <example> --round 1  # one headless run of the skill, co
 
 The term files in `plugins/dev-explained/references/terms/` are the single source of the skill's explanations and of the glossary. `examples/` holds small apps with gaps **on purpose**; never deploy them.
 
+## Part of a series
+
+Three Claude Code plugins for people building with AI, one for each moment:
+
+| Moment | Plugin | Question |
+|---|---|---|
+| Before you start | [claude-site-builder](https://github.com/gustavo-crtl/claude-site-builder) | What should I use for each part, and what does it cost? |
+| While you build | claude-dev-explained (this one) | What is this thing the AI created in my project? |
+| Before you launch | [claude-app-safety](https://github.com/gustavo-crtl/claude-app-safety) | Is there a gap that will get me in trouble? |
+
 ## Português
 
 As 21 palavras que todo iniciante precisa entender, explicadas com o seu próprio projeto.
@@ -111,6 +121,21 @@ Plugin do Claude Code para quem desenvolve com IA. Você pergunta por uma palavr
 Só lê o código; nunca muda nada. Projeto independente, sem vínculo com a Anthropic. Lê só o código da sua pasta; as configurações no painel da hospedagem não são conferidas.
 
 **Post no blog:** [21 palavras que todo iniciante com IA precisa entender](https://gustavojuvencio.com/blog/dev-explained-21-palavras-de-programacao-para-iniciantes/). Outros projetos em [gustavojuvencio.com](https://gustavojuvencio.com).
+
+### Parte de uma série
+
+Três plugins do Claude Code para quem cria com IA, um para cada momento:
+
+| Momento | Plugin | Pergunta |
+|---|---|---|
+| Antes de começar | [claude-site-builder](https://github.com/gustavo-crtl/claude-site-builder) | O que usar em cada parte e quanto custa? |
+| Durante | claude-dev-explained (este) | O que é isso que a IA criou no meu projeto? |
+| Antes de lançar | [claude-app-safety](https://github.com/gustavo-crtl/claude-app-safety) | Tem alguma brecha que vai me dar problema? |
+
+## Versions
+
+- **0.1.1 (2026-12-14):** in learn mode (no code yet), the answer ends by suggesting the [site-builder](https://github.com/gustavo-crtl/claude-site-builder), which tells you what to use for each part and how much it costs. Claude Code gets the install commands; the chat gets the link to its chat `.zip`.
+- **0.1.0 (2026-12-14):** first version.
 
 ## License
 

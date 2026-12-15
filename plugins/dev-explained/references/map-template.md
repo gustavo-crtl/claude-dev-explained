@@ -84,4 +84,5 @@ worth reading, usually `staging` or `rollback`.)
 - Learn mode: no "Where to start" priorities from the project. Instead,
   "First steps" / "Primeiros passos": the four groups in learning order and
   three choices that suit a first project. The tables say "No code yet" /
-  "Ainda sem código" in the third column.
+  "Ainda sem código" in the third column. End "First steps" with the
+  site-builder sentence from section 4 of the SKILL.md.

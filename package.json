@@ -1,6 +1,6 @@
 {
   "name": "claude-dev-explained",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Development tasks for the dev-explained Claude Code plugin. The plugin itself has no dependencies.",
   "type": "module",

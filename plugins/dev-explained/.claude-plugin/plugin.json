@@ -1,6 +1,6 @@
 {
   "name": "dev-explained",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The 21 words every beginner needs to understand, explained with your own project: file and line, how to do it well, and where to start. Read-only. Independent project, not affiliated with Anthropic.",
   "author": {
     "name": "Gustavo Juvencio"

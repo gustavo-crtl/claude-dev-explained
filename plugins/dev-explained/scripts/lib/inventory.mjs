@@ -20,7 +20,7 @@ import {
 import { buildTerms, startHere } from "./terms.mjs";
 
 export const INVENTORY_VERSION = 1;
-export const TOOL_VERSION = "0.1.0";
+export const TOOL_VERSION = "0.1.1";
 
 function makeSourceReader(root) {
   const cache = new Map();

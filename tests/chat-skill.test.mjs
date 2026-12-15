@@ -63,6 +63,23 @@ test("the chat SKILL.md fits the upload form", () => {
   }
 });
 
+test("learn mode ends with the site-builder sentence, in the plugin and in the chat", () => {
+  const read = (...parts) => readFileSync(join(REPO_ROOT, ...parts), "utf8");
+  const plugin = read("plugins", "dev-explained", "skills", "explain", "SKILL.md");
+  const chat = read("chat-skill", "SKILL.md");
+  for (const text of [plugin, chat]) {
+    assert.match(text, /## 4\. Learn mode: suggest the site-builder/);
+    assert.match(text, /EN: "Haven't started yet\? The site-builder .+ what to use for each part and how much it costs/);
+    assert.match(text, /PT: "Ainda não começou\? .+site-builder diz o que usar em cada parte e quanto custa/);
+  }
+  // Claude Code installs the plugin; the chat downloads the ZIP from the release.
+  for (const command of ["/plugin marketplace add gustavo-crtl/claude-site-builder", "/plugin install site-builder@claude-site-builder", "/site-builder:site"]) {
+    assert.equal(plugin.split(command).length - 1, 2, command);
+  }
+  assert.equal(chat.split("https://github.com/gustavo-crtl/claude-site-builder/releases/latest").length - 1, 2);
+  assert.ok(!chat.includes("/plugin install"));
+});
+
 test("building twice gives the same bytes", () => {
   assert.deepEqual(buildChatSkill(), buildChatSkill());
 });
