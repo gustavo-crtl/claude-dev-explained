@@ -108,6 +108,8 @@ Three Claude Code plugins for people building with AI, one for each moment:
 | While you build | claude-dev-explained (this one) | What is this thing the AI created in my project? |
 | Before you launch | [claude-app-safety](https://github.com/gustavo-crtl/claude-app-safety) | Is there a gap that will get me in trouble? |
 
+You can install all three from a single list: the commands are on the [series page](https://gustavojuvencio.com/en/series/) and in the [claude-plugins](https://github.com/gustavo-crtl/claude-plugins) repository.
+
 ## Português
 
 As 21 palavras que todo iniciante precisa entender, explicadas com o seu próprio projeto.
@@ -132,6 +134,8 @@ Três plugins do Claude Code para quem cria com IA, um para cada momento:
 | Antes de começar | [claude-site-builder](https://github.com/gustavo-crtl/claude-site-builder) | O que usar em cada parte e quanto custa? |
 | Durante | claude-dev-explained (este) | O que é isso que a IA criou no meu projeto? |
 | Antes de lançar | [claude-app-safety](https://github.com/gustavo-crtl/claude-app-safety) | Tem alguma brecha que vai me dar problema? |
+
+Dá para instalar os três de uma lista só: veja os comandos na [página da série](https://gustavojuvencio.com/serie/) ou no repositório [claude-plugins](https://github.com/gustavo-crtl/claude-plugins).
 
 ## Versions
 
